@@ -122,12 +122,11 @@ return {
         }
       end, { desc = '[S]earch Recent Files' })
       vim.keymap.set('n', '<leader>sl', builtin.resume, { desc = '[S]earch Last Telescope' })
-      vim.keymap.set('n', '<leader>sb', function()
-        builtin.buffers { ignore_current_buffer = true, sort_mru = true, path_display = { 'smart' } }
-      end, { desc = '[S]earch existing [B]uffers' })
-      vim.keymap.set('n', 'ç', function()
-        builtin.buffers { ignore_current_buffer = true, sort_mru = true, path_display = { 'smart' } }
-      end, { desc = '[S]earch existing [B]uffers' })
+      local buffers = function()
+        builtin.buffers { ignore_current_buffer = true, sort_mru = true, show_all_buffers = true, path_display = { 'smart' } }
+      end
+      vim.keymap.set('n', '<leader>sb', buffers, { desc = '[S]earch existing [B]uffers' })
+      vim.keymap.set('n', 'ç', buffers, { desc = '[S]earch existing [B]uffers' })
       vim.keymap.set('n', '<leader>sG', builtin.git_status, { desc = '[S]earch [G]it Status' })
       vim.keymap.set('n', '<leader>sc', builtin.colorscheme, { desc = '[S]earch [C]olorscheme' })
 
