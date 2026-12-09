@@ -123,7 +123,7 @@ return {
       end, { desc = '[S]earch Recent Files' })
       vim.keymap.set('n', '<leader>sl', builtin.resume, { desc = '[S]earch Last Telescope' })
       local buffers = function()
-        builtin.buffers { ignore_current_buffer = true, sort_mru = true, show_all_buffers = true, path_display = { 'smart' } }
+        builtin.buffers { ignore_current_buffer = true, sort_mru = true, show_all_buffers = false, path_display = { 'smart' } }
       end
       vim.keymap.set('n', '<leader>sb', buffers, { desc = '[S]earch existing [B]uffers' })
       vim.keymap.set('n', 'ç', buffers, { desc = '[S]earch existing [B]uffers' })
