@@ -83,17 +83,17 @@ return {
           },
         }
       end
-      if not dap.adapters['sharpdbg'] and not dap.adapters[type] then
-        require('dap').adapters['sharpdbg'] = {
-          type = 'executable',
-          command = vim.fn.stdpath 'data' .. '/sharpdbg/SharpDbg.Cli.exe',
-          args = { '--interpreter=vscode' },
-          options = {
-            detached = false, -- Will put the output in the REPL.
-          },
-        }
-        type = 'sharpdbg'
-      end
+      -- if not dap.adapters['sharpdbg'] and not dap.adapters[type] then
+      --   require('dap').adapters['sharpdbg'] = {
+      --     type = 'executable',
+      --     command = vim.fn.stdpath 'data' .. '/sharpdbg/SharpDbg.Cli.exe',
+      --     args = { '--interpreter=vscode' },
+      --     options = {
+      --       detached = false, -- Will put the output in the REPL.
+      --     },
+      --   }
+      --   type = 'sharpdbg'
+      -- end
       for _, lang in ipairs { 'cs', 'fsharp', 'vb' } do
         if not dap.configurations[lang] then
           dap.configurations[lang] = {

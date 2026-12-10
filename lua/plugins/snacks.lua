@@ -88,7 +88,7 @@ return {
       {
         '<leader>bd',
         function()
-          require('snacks').bufdelete()
+          require('snacks').bufdelete.delete()
         end,
         desc = 'Delete Buffer',
       },

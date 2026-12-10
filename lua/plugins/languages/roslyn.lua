@@ -121,7 +121,7 @@ return {
 
               local row, col = unpack(vim.api.nvim_win_get_cursor(0))
               row, col = row - 1, col + 1
-              local uri = vim.uri_from_bufnr(bufnr)
+              local uri = vim.uri.from_buf(bufnr)
 
               local params = {
                 _vs_textDocument = { uri = uri },

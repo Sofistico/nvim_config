@@ -3,7 +3,11 @@
 
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
-vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR><Esc>')
+vim.keymap.set('n', '<Esc>', function()
+  vim.cmd 'nohlsearch'
+  local mc_ns = vim.api.nvim_create_namespace 'nvim.multicursor'
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end)
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>x', vim.diagnostic.setqflist, { desc = 'Open diagnostic quickfix list' })
@@ -113,7 +117,7 @@ vim.keymap.set('n', '<leader>ct', function()
   vim.cmd.vnew()
   vim.cmd.term()
   vim.cmd.wincmd 'J'
-  vim.api.nvim_win_set_height(0, 10)
+  vim.api.nvim_win_resize(0, 0, 10)
 end, { desc = 'Open Terminal in Split' })
 
 -- messagess
@@ -131,7 +135,8 @@ vim.keymap.set('n', '<M-t>', '<cmd>tag<cr>', { desc = 'Move foward tag' })
 
 -- Remove the recording on simple q
 vim.keymap.set({ 'n', 'x', 'v' }, 'q', '<nop>', {})
-vim.keymap.set({ 'n', 'x', 'v' }, 'Q', 'q', { desc = 'Record macro', noremap = true })
+-- Need to rethink some new key to chnge the record macro
+-- vim.keymap.set({ 'n', 'x', 'v' }, 'Q', 'q', { desc = 'Record macro', noremap = true })
 
 -- remap - to nil so that oil can use it and make _ work as default _
 vim.keymap.set('n', '-', '<nop>', {})
@@ -169,6 +174,5 @@ vim.keymap.set('n', '<leader>u', function()
 end, { desc = 'Undotree' })
 
 vim.keymap.set('n', 'g<', 'g<', { desc = 'Show last cmd output' })
-vim.keymap.set('n', 'zr', '<cmd>restart<cr>', { desc = 'Restart Nvim' })
 
 vim.keymap.set('i', 'jk', '<Esc>', { desc = 'Escape Insert Mode' })
